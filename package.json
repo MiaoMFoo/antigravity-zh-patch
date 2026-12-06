@@ -1,6 +1,6 @@
 {
   "name": "antigravity-zh-patch",
-  "version": "1.7.7",
+  "version": "1.8.0",
   "description": "Google Antigravity 2.0 桌面端简体中文界面补丁（零依赖、可热切换、可一键还原）",
   "main": "patch.js",
   "bin": {
