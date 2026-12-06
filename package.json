@@ -1,7 +1,7 @@
 {
   "name": "antigravity-zh-patch",
-  "version": "1.8.3",
-  "description": "Google Antigravity 2.0 桌面端简体中文界面补丁（零依赖、可热切换、可一键还原）",
+  "version": "1.9.0",
+  "description": "Google Antigravity 2.0 桌面端简体中文界面补丁（支持 Windows / macOS，零依赖、可热切换、可一键还原）",
   "main": "patch.js",
   "bin": {
     "antigravity-zh-patch": "./patch.js"
@@ -18,7 +18,9 @@
     "zh-cn",
     "i18n",
     "localization",
-    "electron"
+    "electron",
+    "windows",
+    "macos"
   ],
   "license": "MIT",
   "engines": {

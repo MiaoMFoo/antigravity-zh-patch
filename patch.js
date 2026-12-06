@@ -2,6 +2,7 @@
 'use strict';
 
 const fs = require('fs');
+const os = require('os');
 const path = require('path');
 const { execSync } = require('child_process');
 const { readAsar, writePatchedAsar } = require('./lib/asar');
@@ -42,13 +43,27 @@ function parseArgs(argv) {
   return opts;
 }
 
+function resolveAsarInDir(dir) {
+  const candidates = [
+    path.join(dir, 'resources', 'app.asar'),
+    path.join(dir, 'Resources', 'app.asar'),
+    path.join(dir, 'Contents', 'Resources', 'app.asar'),
+    path.join(dir, 'Contents', 'resources', 'app.asar'),
+  ];
+  for (const p of candidates) {
+    if (fs.existsSync(p)) return p;
+  }
+  return null;
+}
+
 function detectAppDir(customDir) {
   if (customDir) {
     const resolved = path.resolve(customDir);
-    if (!fs.existsSync(path.join(resolved, 'resources', 'app.asar'))) {
-      throw new Error(`在指定目录中未找到 resources/app.asar: ${resolved}`);
+    const asar = resolveAsarInDir(resolved);
+    if (!asar) {
+      throw new Error(`在指定目录中未找到 resources/app.asar 或 Contents/Resources/app.asar: ${resolved}`);
     }
-    return resolved;
+    return { appDir: resolved, asarPath: asar };
   }
   const candidates = [];
   if (process.platform === 'win32') {
@@ -63,19 +78,45 @@ function detectAppDir(customDir) {
       candidates.push(path.join(programFiles, 'antigravity'));
     }
   } else if (process.platform === 'darwin') {
+    candidates.push('/Applications/Antigravity.app');
     candidates.push('/Applications/Antigravity.app/Contents');
+    candidates.push(path.join(os.homedir(), 'Applications', 'Antigravity.app'));
+    candidates.push(path.join(os.homedir(), 'Applications', 'Antigravity.app', 'Contents'));
   } else {
     candidates.push('/opt/Antigravity', '/usr/lib/antigravity');
   }
 
   for (const dir of candidates) {
-    if (fs.existsSync(path.join(dir, 'resources', 'app.asar'))) {
-      return dir;
+    const asar = resolveAsarInDir(dir);
+    if (asar) {
+      return { appDir: dir, asarPath: asar };
     }
   }
   throw new Error(
-    '未能自动检测到 Antigravity 2.0 安装目录。请使用 --app-dir "<安装路径>" 指定目录。'
+    '未能自动检测到 Antigravity 2.0 安装目录。请使用 --app-dir "<安装路径>" 指定目录（macOS 例如 --app-dir "/Applications/Antigravity.app"）。'
   );
+}
+
+function detectAppVersion(appDir, asarPath) {
+  const versionCandidates = [
+    path.join(appDir, 'version'),
+    path.join(path.dirname(path.dirname(asarPath)), 'version'),
+  ];
+  for (const vf of versionCandidates) {
+    if (fs.existsSync(vf)) {
+      return fs.readFileSync(vf, 'utf8').trim();
+    }
+  }
+  // On macOS, try reading CFBundleShortVersionString from Contents/Info.plist
+  const infoPlist = path.join(path.dirname(path.dirname(asarPath)), 'Info.plist');
+  if (fs.existsSync(infoPlist)) {
+    try {
+      const plist = fs.readFileSync(infoPlist, 'utf8');
+      const m = plist.match(/<key>CFBundleShortVersionString<\/key>\s*<string>([^<]+)<\/string>/);
+      if (m) return m[1].trim();
+    } catch (_) {}
+  }
+  return '未知';
 }
 
 function resolveTargets(opts) {
@@ -92,12 +133,8 @@ function resolveTargets(opts) {
       isLiveInstall: false,
     };
   }
-  const appDir = detectAppDir(opts.appDir);
-  const asarPath = path.join(appDir, 'resources', 'app.asar');
-  const versionFile = path.join(appDir, 'version');
-  const version = fs.existsSync(versionFile)
-    ? fs.readFileSync(versionFile, 'utf8').trim()
-    : '未知';
+  const { appDir, asarPath } = detectAppDir(opts.appDir);
+  const version = detectAppVersion(appDir, asarPath);
   return {
     appDir,
     asarPath,
@@ -108,16 +145,26 @@ function resolveTargets(opts) {
 }
 
 function isAntigravityRunning() {
-  if (process.platform !== 'win32') return false;
-  try {
-    const out = execSync('tasklist /FI "IMAGENAME eq Antigravity.exe" /NH', {
-      encoding: 'utf8',
-      stdio: ['ignore', 'pipe', 'ignore'],
-    });
-    return /Antigravity\.exe/i.test(out);
-  } catch (_) {
-    return false;
+  if (process.platform === 'win32') {
+    try {
+      const out = execSync('tasklist /FI "IMAGENAME eq Antigravity.exe" /NH', {
+        encoding: 'utf8',
+        stdio: ['ignore', 'pipe', 'ignore'],
+      });
+      return /Antigravity\.exe/i.test(out);
+    } catch (_) {
+      return false;
+    }
   }
+  if (process.platform === 'darwin' || process.platform === 'linux') {
+    try {
+      execSync('pgrep -x Antigravity', { stdio: 'ignore' });
+      return true;
+    } catch (_) {
+      return false;
+    }
+  }
+  return false;
 }
 
 function loadDicts() {
@@ -152,9 +199,13 @@ function cmdStatus(opts) {
 function cmdApply(opts) {
   const target = resolveTargets(opts);
   if (target.isLiveInstall && !opts.force && isAntigravityRunning()) {
-    console.error('[错误] 检测到 Antigravity.exe 正在运行！');
-    console.error('请先完全退出 Antigravity（包括系统托盘中的后台图标），再重新运行本工具。');
-    console.error('提示：Windows 可在系统托盘右键 Antigravity 图标 -> Quit 完全退出。');
+    console.error('[错误] 检测到 Antigravity 正在运行！');
+    console.error('请先完全退出 Antigravity（包括系统托盘/顶部菜单栏中的后台图标），再重新运行本工具。');
+    if (process.platform === 'darwin') {
+      console.error('提示：macOS 请按 Cmd + Q，并在顶部菜单栏右键 Antigravity 图标 -> Quit 完全退出。');
+    } else {
+      console.error('提示：Windows 可在系统托盘右键 Antigravity 图标 -> Quit 完全退出。');
+    }
     process.exit(1);
   }
 
@@ -199,7 +250,10 @@ function cmdApply(opts) {
     console.log(`  应用版本: ${target.version}`);
     console.log(`  已更新文件: ${result.patchedFiles.join(', ')}`);
     console.log(`  词典词条: ${Object.keys(dict.exact || {}).length} 条精确映射 + ${(dict.patterns || []).length} 条动态规则`);
-    console.log('  快捷切换: 打开应用后可随时按 Ctrl + Alt + L 在「简体中文 / English」之间实时切换。');
+    console.log('  快捷切换: 打开应用后可随时按 Ctrl + Alt + L（macOS 为 Control + Option + L）在「简体中文 / English」之间实时切换。');
+    if (process.platform === 'darwin' && target.isLiveInstall) {
+      console.log('  macOS 提示: 若修改 app.asar 后遇到签名校验报错，请参考 README 中的 macOS 说明。');
+    }
   } catch (err) {
     if (fs.existsSync(tmpPath)) {
       try { fs.unlinkSync(tmpPath); } catch (_) {}
