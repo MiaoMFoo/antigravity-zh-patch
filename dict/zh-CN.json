@@ -1,7 +1,7 @@
 {
   "_meta": {
     "name": "Antigravity 2.0 简体中文语言包",
-    "version": "1.8.2",
+    "version": "1.9.0",
     "targetAppVersion": "44.9.1+",
     "description": "可自由编辑此文件补充或修改中文翻译，修改后重新运行 node patch.js apply 即可生效。"
   },
