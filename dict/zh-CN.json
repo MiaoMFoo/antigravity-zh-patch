@@ -1,7 +1,7 @@
 {
   "_meta": {
     "name": "Antigravity 2.0 简体中文语言包",
-    "version": "1.8.1",
+    "version": "1.8.2",
     "targetAppVersion": "44.9.1+",
     "description": "可自由编辑此文件补充或修改中文翻译，修改后重新运行 node patch.js apply 即可生效。"
   },
@@ -1344,7 +1344,17 @@
     "Thinking…": "正在思考...",
     "Using computer": "正在操作电脑",
     "Using computer · Thinking…": "正在操作电脑 · 正在思考...",
-    "Using computer · Thinking...": "正在操作电脑 · 正在思考..."
+    "Using computer · Thinking...": "正在操作电脑 · 正在思考...",
+    "Run until the specified goal is completely finished.": "持续运行直到彻底完成指定目标。",
+    "Compact the conversation now (summarize history to free up the context window).": "立即压缩对话（总结历史记录以释放上下文窗口）。",
+    "Run an instruction on a recurring schedule or as a one-time timer.": "按周期性计划或一次性定时器执行指令。",
+    "Invoke a browser agent for web tasks.": "调用浏览器智能体处理网页任务。",
+    "Plan carefully before executing a task.": "在执行任务前先进行周密规划。",
+    "Interview me to align on a plan.": "通过互动问答对齐方案与需求细节。",
+    "Invoke a team of agents to autonomously tackle large projects.": "调用多个智能体组成的团队自主攻克大型项目。",
+    "Reflect on recent successes or corrections to capture reusable skills or rules.": "总结近期成功经验或纠错，沉淀为可复用的技能或规则。",
+    "Run a deep-thinking, multi-perspective workflow for complex projects.": "为复杂项目启用深度思考与多视角协作工作流。",
+    "Deep thinking, strategic planning, multiple perspectives, and rigorous verification.": "深度思考、战略规划、多视角评审与严格验证。"
   },
   "patterns": [
     {
@@ -1782,6 +1792,14 @@
     {
       "regex": "^Thinking \\((\\d+)s\\)(?:\\u2026|\\.\\.\\.)$",
       "replace": "正在思考 ($1秒)..."
+    },
+    {
+      "regex": "^Send Message (.+)$",
+      "replace": "发送消息 ($1)"
+    },
+    {
+      "regex": "^Queue Message (.+)$",
+      "replace": "排队发送消息 ($1)"
     }
   ]
 }
