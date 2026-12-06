@@ -1,7 +1,7 @@
 {
   "_meta": {
     "name": "Antigravity 2.0 简体中文语言包",
-    "version": "1.8.0",
+    "version": "1.8.1",
     "targetAppVersion": "44.9.1+",
     "description": "可自由编辑此文件补充或修改中文翻译，修改后重新运行 node patch.js apply 即可生效。"
   },
@@ -1337,7 +1337,14 @@
     "in this conversation": "（仅本次对话）",
     "' in this conversation": "'（仅本次对话）",
     "' globally": "'（全局）",
-    "Requesting a one-time administrator (UAC) elevation": "请求一次性管理员 (UAC) 提权"
+    "Requesting a one-time administrator (UAC) elevation": "请求一次性管理员 (UAC) 提权",
+    "Using browser": "正在使用浏览器",
+    "Using browser · Thinking…": "正在使用浏览器 · 正在思考...",
+    "Using browser · Thinking...": "正在使用浏览器 · 正在思考...",
+    "Thinking…": "正在思考...",
+    "Using computer": "正在操作电脑",
+    "Using computer · Thinking…": "正在操作电脑 · 正在思考...",
+    "Using computer · Thinking...": "正在操作电脑 · 正在思考..."
   },
   "patterns": [
     {
@@ -1739,6 +1746,42 @@
     {
       "regex": "^Yes, and always allow '(.+)'$",
       "replace": "是，且始终允许 '$1'"
+    },
+    {
+      "regex": "^Using browser \\u00b7 Thinking \\((\\d+)s\\)(?:\\u2026|\\.\\.\\.)$",
+      "replace": "正在使用浏览器 · 正在思考 ($1秒)..."
+    },
+    {
+      "regex": "^Using browser \\((\\d+)s\\)$",
+      "replace": "正在使用浏览器 ($1秒)"
+    },
+    {
+      "regex": "^Using browser \\u00b7 (.+) \\((\\d+)s\\)$",
+      "replace": "正在使用浏览器 · $1 ($2秒)"
+    },
+    {
+      "regex": "^Using browser \\u00b7 (.+)$",
+      "replace": "正在使用浏览器 · $1"
+    },
+    {
+      "regex": "^Using computer \\u00b7 Thinking \\((\\d+)s\\)(?:\\u2026|\\.\\.\\.)$",
+      "replace": "正在操作电脑 · 正在思考 ($1秒)..."
+    },
+    {
+      "regex": "^Using computer \\((\\d+)s\\)$",
+      "replace": "正在操作电脑 ($1秒)"
+    },
+    {
+      "regex": "^Using computer \\u00b7 (.+) \\((\\d+)s\\)$",
+      "replace": "正在操作电脑 · $1 ($2秒)"
+    },
+    {
+      "regex": "^Using computer \\u00b7 (.+)$",
+      "replace": "正在操作电脑 · $1"
+    },
+    {
+      "regex": "^Thinking \\((\\d+)s\\)(?:\\u2026|\\.\\.\\.)$",
+      "replace": "正在思考 ($1秒)..."
     }
   ]
 }
