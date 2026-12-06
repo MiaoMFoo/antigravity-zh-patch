@@ -1,7 +1,7 @@
 {
   "_meta": {
     "name": "Antigravity 2.0 简体中文语言包",
-    "version": "1.7.7",
+    "version": "1.8.0",
     "targetAppVersion": "44.9.1+",
     "description": "可自由编辑此文件补充或修改中文翻译，修改后重新运行 node patch.js apply 即可生效。"
   },
@@ -1314,7 +1314,30 @@
     "Copy Response": "复制回复",
     "Copy response": "复制回复",
     "Regenerate": "重新生成",
-    "Regenerate response": "重新生成回复"
+    "Regenerate response": "重新生成回复",
+    "Yes, allow": "是，允许",
+    "Yes, allow this time": "是，仅本次允许",
+    "Yes, allow this download": "是，允许此次下载",
+    "Yes, allow for this task": "是，仅本次任务允许",
+    "Yes, allow for this conversation": "是，仅本次对话允许",
+    "Yes, allow in this conversation": "是，在本次对话中允许",
+    "Yes, always allow in this project": "是，在此项目中始终允许",
+    "Yes, always allow": "是，始终允许",
+    "Yes, save rule in this conversation": "是，在本次对话中保存规则",
+    "Yes, save rule globally": "是，全局保存规则",
+    "Yes, and always allow in this conversation": "是，且在本次对话中始终允许",
+    "Yes, and always allow": "是，且始终允许",
+    "No": "否",
+    "(tell the agent what to do instead)": "（告诉智能体改为执行什么操作）",
+    "Yes, allow downloads from": "是，允许从",
+    "Yes, always allow downloads from": "是，始终允许从",
+    "Yes, save rule for '": "是，保存规则 '",
+    "Yes, and always allow '": "是，且始终允许 '",
+    "for this run": "下载（仅本次运行）",
+    "in this conversation": "（仅本次对话）",
+    "' in this conversation": "'（仅本次对话）",
+    "' globally": "'（全局）",
+    "Requesting a one-time administrator (UAC) elevation": "请求一次性管理员 (UAC) 提权"
   },
   "patterns": [
     {
@@ -1656,6 +1679,66 @@
     {
       "regex": "^(\\d+) of (\\d+)$",
       "replace": "第 $1 / $2 条"
+    },
+    {
+      "regex": "^Allow upload (.+) to (.+)\\?$",
+      "replace": "允许将 $1 上传到 $2 吗？"
+    },
+    {
+      "regex": "^Allow downloading (.+) from (.+)\\?$",
+      "replace": "允许从 $2 下载 $1 吗？"
+    },
+    {
+      "regex": "^Allow download from (.+)\\?$",
+      "replace": "允许从 $1 下载吗？"
+    },
+    {
+      "regex": "^Allow (.+) to (.+)\\?$",
+      "replace": "允许 $1 执行：$2？"
+    },
+    {
+      "regex": "^Allow (.+)\\?$",
+      "replace": "允许 $1 吗？"
+    },
+    {
+      "regex": "^Files:\\s*(.+?)\\s+To:\\s*(.+)$",
+      "replace": "文件：$1  目标：$2"
+    },
+    {
+      "regex": "^Yes, allow downloads from (.+) for this run$",
+      "replace": "是，允许本次运行从 $1 下载"
+    },
+    {
+      "regex": "^Yes, allow downloads from (.+) in this conversation$",
+      "replace": "是，在本次对话中允许从 $1 下载"
+    },
+    {
+      "regex": "^Yes, always allow downloads from (.+)$",
+      "replace": "是，始终允许从 $1 下载"
+    },
+    {
+      "regex": "^Yes, allow (.+) in this conversation$",
+      "replace": "是，在本次对话中允许 $1"
+    },
+    {
+      "regex": "^Yes, always allow (.+)$",
+      "replace": "是，始终允许 $1"
+    },
+    {
+      "regex": "^Yes, save rule for '(.+)' in this conversation$",
+      "replace": "是，在本次对话中保存 '$1' 规则"
+    },
+    {
+      "regex": "^Yes, save rule for '(.+)' globally$",
+      "replace": "是，全局保存 '$1' 规则"
+    },
+    {
+      "regex": "^Yes, and always allow '(.+)' in this conversation$",
+      "replace": "是，且在本次对话中始终允许 '$1'"
+    },
+    {
+      "regex": "^Yes, and always allow '(.+)'$",
+      "replace": "是，且始终允许 '$1'"
     }
   ]
 }
