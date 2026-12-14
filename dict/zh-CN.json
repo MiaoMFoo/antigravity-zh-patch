@@ -1,7 +1,7 @@
 {
   "_meta": {
     "name": "Antigravity 2.0 简体中文语言包",
-    "version": "1.9.4",
+    "version": "1.9.6",
     "targetAppVersion": "44.9.1+",
     "description": "可自由编辑此文件补充或修改中文翻译，修改后重新运行 node patch.js apply 即可生效。"
   },
@@ -1389,7 +1389,28 @@
     "Downloading Update": "正在下载更新",
     "Install Update": "安装更新",
     "Installing Update": "正在安装更新",
-    "Restart to Update": "重启并更新"
+    "Restart to Update": "重启并更新",
+    "Queued Messages": "排队消息",
+    "Queued Message": "排队消息",
+    "Send Now": "立即发送",
+    "Send now": "立即发送",
+    "Send All Now": "全部立即发送",
+    "Send all now": "全部立即发送",
+    "Empty message": "空消息",
+    "empty message": "空消息",
+    "Edit queued message": "编辑排队消息",
+    "Delete queued message": "删除排队消息",
+    "Sends after agent finishes working": "将在智能体完成工作后发送",
+    "Sends after agent finishes working.": "将在智能体完成工作后发送。",
+    "Sends after background work finishes": "将在后台任务完成后发送",
+    "Sends after background work finishes.": "将在后台任务完成后发送。",
+    "Collapse queued messages": "折叠排队消息",
+    "Expand queued messages": "展开排队消息",
+    "Waiting on you": "等待你处理",
+    "In progress": "进行中",
+    "For your hardest, long-horizon tasks": "适用于最复杂、长程的深度任务",
+    "For speed and efficiency in execution tasks": "适用于追求速度与效率的执行类任务",
+    "Offloads routine steps to a faster executor. Same quality, fewer tokens used.": "将常规步骤分流给更快的执行模型。同等质量，更少 Token 消耗。"
   },
   "patterns": [
     {
@@ -1863,6 +1884,30 @@
     {
       "regex": "^(\\d+) commands? running$",
       "replace": "$1 条命令运行中"
+    },
+    {
+      "regex": "^Waiting on (\\d+) subagents?$",
+      "replace": "正在等待 $1 个子智能体"
+    },
+    {
+      "regex": "^Waiting on (\\d+) background tasks?$",
+      "replace": "正在等待 $1 个后台任务"
+    },
+    {
+      "regex": "^Waiting on (\\d+) tasks?$",
+      "replace": "正在等待 $1 个任务"
+    },
+    {
+      "regex": "^Waiting on (.+)$",
+      "replace": "正在等待 $1"
+    },
+    {
+      "regex": "^Thinking for (.+?)(?:…|\\.\\.\\.)$",
+      "replace": "正在思考 $1..."
+    },
+    {
+      "regex": "^Thinking for (.+)$",
+      "replace": "正在思考 $1"
     }
   ]
 }
