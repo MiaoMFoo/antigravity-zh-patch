@@ -1,7 +1,7 @@
 {
   "_meta": {
     "name": "Antigravity 2.0 简体中文语言包",
-    "version": "1.9.1",
+    "version": "1.9.2",
     "targetAppVersion": "44.9.1+",
     "description": "可自由编辑此文件补充或修改中文翻译，修改后重新运行 node patch.js apply 即可生效。"
   },
@@ -1365,7 +1365,12 @@
     "From project settings": "来自项目设置",
     "Your This Computer setting": "你的“本机”设置",
     "Your Global setting": "你的“全局”设置",
-    "Your Project setting": "你的“项目”设置"
+    "Your Project setting": "你的“项目”设置",
+    "Canceling": "正在取消",
+    "Compacting": "正在压缩上下文",
+    "Question waiting": "等待回答问题",
+    "Subagent needs approval": "子智能体需要批准",
+    "Action required": "需要处理"
   },
   "patterns": [
     {
@@ -1819,6 +1824,26 @@
     {
       "regex": "^Your (.+) setting$",
       "replace": "你的“$1”设置"
+    },
+    {
+      "regex": "^(\\d+) tasks? running$",
+      "replace": "$1 个任务运行中"
+    },
+    {
+      "regex": "^(\\d+) background tasks? running$",
+      "replace": "$1 个后台任务运行中"
+    },
+    {
+      "regex": "^(\\d+) subagents? running$",
+      "replace": "$1 个子智能体运行中"
+    },
+    {
+      "regex": "^(\\d+) terminals? running$",
+      "replace": "$1 个终端运行中"
+    },
+    {
+      "regex": "^(\\d+) commands? running$",
+      "replace": "$1 条命令运行中"
     }
   ]
 }
