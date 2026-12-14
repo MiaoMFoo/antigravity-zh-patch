@@ -1,7 +1,7 @@
 {
   "_meta": {
     "name": "Antigravity 2.0 简体中文语言包",
-    "version": "1.9.2",
+    "version": "1.9.3",
     "targetAppVersion": "44.9.1+",
     "description": "可自由编辑此文件补充或修改中文翻译，修改后重新运行 node patch.js apply 即可生效。"
   },
@@ -1370,7 +1370,9 @@
     "Compacting": "正在压缩上下文",
     "Question waiting": "等待回答问题",
     "Subagent needs approval": "子智能体需要批准",
-    "Action required": "需要处理"
+    "Action required": "需要处理",
+    "For most deep reasoning and complex problems": "适用于绝大多数深度推理与复杂难题",
+    "For most deep reasoning and complex problems.": "适用于绝大多数深度推理与复杂难题。"
   },
   "patterns": [
     {
