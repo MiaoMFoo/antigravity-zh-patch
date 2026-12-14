@@ -1,7 +1,7 @@
 {
   "_meta": {
     "name": "Antigravity 2.0 简体中文语言包",
-    "version": "1.9.0",
+    "version": "1.9.1",
     "targetAppVersion": "44.9.1+",
     "description": "可自由编辑此文件补充或修改中文翻译，修改后重新运行 node patch.js apply 即可生效。"
   },
@@ -1354,7 +1354,18 @@
     "Invoke a team of agents to autonomously tackle large projects.": "调用多个智能体组成的团队自主攻克大型项目。",
     "Reflect on recent successes or corrections to capture reusable skills or rules.": "总结近期成功经验或纠错，沉淀为可复用的技能或规则。",
     "Run a deep-thinking, multi-perspective workflow for complex projects.": "为复杂项目启用深度思考与多视角协作工作流。",
-    "Deep thinking, strategic planning, multiple perspectives, and rigorous verification.": "深度思考、战略规划、多视角评审与严格验证。"
+    "Deep thinking, strategic planning, multiple perspectives, and rigorous verification.": "深度思考、战略规划、多视角评审与严格验证。",
+    "Select Model": "选择模型",
+    "Applies to /btw and messages sent after this turn": "适用于 /btw 及本轮之后发送的消息",
+    "Thinking effort": "思考深度",
+    "Controls how much time and quota the model spends reasoning before responding. Higher effort improves accuracy on hard problems, at the cost of slower responses and higher quota use.": "控制模型在回复前投入的推理时间与配额。思考深度越高，复杂问题的准确率越高，但响应速度会变慢且配额消耗更高。",
+    "Extra High": "极高",
+    "From settings": "来自设置",
+    "From global settings": "来自全局设置",
+    "From project settings": "来自项目设置",
+    "Your This Computer setting": "你的“本机”设置",
+    "Your Global setting": "你的“全局”设置",
+    "Your Project setting": "你的“项目”设置"
   },
   "patterns": [
     {
@@ -1800,6 +1811,14 @@
     {
       "regex": "^Queue Message (.+)$",
       "replace": "排队发送消息 ($1)"
+    },
+    {
+      "regex": "^Select Model (.+)$",
+      "replace": "选择模型 ($1)"
+    },
+    {
+      "regex": "^Your (.+) setting$",
+      "replace": "你的“$1”设置"
     }
   ]
 }
