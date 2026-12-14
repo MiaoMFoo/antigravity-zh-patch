@@ -6,7 +6,7 @@
 
 - **跨平台支持（Windows & macOS）**：自动识别 Windows（`resources/app.asar`）与 macOS（`/Applications/Antigravity.app/Contents/Resources/app.asar` 与 `~/Applications/Antigravity.app`），分别提供 Windows `.bat` 与 macOS `.command` 一键脚本。
 - **无损注入，不改动主程序二进制**：不修改 `language_server`，仅在 `app.asar` 的 Electron 壳层 4 个模块（`dist/preload.js`、`dist/menu.js`、`dist/tray.js`、`dist/ipcHandlers.js`）注入可清理的本地化脚本，并自动重算 ASAR 文件的 SHA-256 块校验。
-- **高覆盖率真实词典（v1.9.2）**：内置 **1,365 条前端精确词条 + 118 条动态正则规则 + 63 条原生菜单/系统弹窗/系统通知词条**，全面覆盖：
+- **高覆盖率真实词典（v1.9.3）**：内置 **1,367 条前端精确词条 + 118 条动态正则规则 + 63 条原生菜单/系统弹窗/系统通知词条**，全面覆盖：
   - 欢迎页、左侧栏、对话画布、输入框、命令面板、斜杠命令、批准授权弹窗、文件/项目选择器
   - 设置全页面（常规 / 应用程序 / 外观与主题 / 快捷键 / 通知 / 模型与配额 / 环境密钥 / 浏览器 / 账号 / 权限 / 反馈表单 / 内置技能说明）
   - 右侧辅助面板（审阅 / 打开文件 / 终端 / 内置浏览器工具栏与下载列表 / 侧边提问 / 自定义分区）
