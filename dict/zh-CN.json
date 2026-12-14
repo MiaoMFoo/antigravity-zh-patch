@@ -1,7 +1,7 @@
 {
   "_meta": {
     "name": "Antigravity 2.0 简体中文语言包",
-    "version": "1.9.3",
+    "version": "1.9.4",
     "targetAppVersion": "44.9.1+",
     "description": "可自由编辑此文件补充或修改中文翻译，修改后重新运行 node patch.js apply 即可生效。"
   },
@@ -1372,7 +1372,24 @@
     "Subagent needs approval": "子智能体需要批准",
     "Action required": "需要处理",
     "For most deep reasoning and complex problems": "适用于绝大多数深度推理与复杂难题",
-    "For most deep reasoning and complex problems.": "适用于绝大多数深度推理与复杂难题。"
+    "For most deep reasoning and complex problems.": "适用于绝大多数深度推理与复杂难题。",
+    "Security": "安全",
+    "Connection is secure": "连接安全",
+    "Your information (for example, passwords or credit card numbers) is private when it is sent to this site.": "你发送到此网站的信息（例如密码或信用卡号）处于私密加密保护状态。",
+    "Certificate is valid": "证书有效",
+    "Not secure": "不安全",
+    "Your connection to this site is not secure": "你与此网站的连接不安全",
+    "Connection security information is not available for this page": "无法获取此页面的连接安全信息",
+    "Cookies and site data": "Cookie 和网站数据",
+    "Clear cookies and site data": "清除 Cookie 和网站数据",
+    "Clearing cookies and site data for": "清除以下网站的 Cookie 和网站数据：",
+    "may sign you out of this site.": "（可能会导致你退出该网站的登录状态。）",
+    "Site data cleared for": "已清除网站数据：",
+    "Could not clear site data for": "无法清除网站数据：",
+    "Downloading Update": "正在下载更新",
+    "Install Update": "安装更新",
+    "Installing Update": "正在安装更新",
+    "Restart to Update": "重启并更新"
   },
   "patterns": [
     {
