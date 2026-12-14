@@ -6,7 +6,7 @@
 
 - **跨平台支持（Windows & macOS）**：自动识别 Windows（`resources/app.asar`）与 macOS（`/Applications/Antigravity.app/Contents/Resources/app.asar` 与 `~/Applications/Antigravity.app`），分别提供 Windows `.bat` 与 macOS `.command` 一键脚本。
 - **无损注入，不改动主程序二进制**：不修改 `language_server`，仅在 `app.asar` 的 Electron 壳层 4 个模块（`dist/preload.js`、`dist/menu.js`、`dist/tray.js`、`dist/ipcHandlers.js`）注入可清理的本地化脚本，并自动重算 ASAR 文件的 SHA-256 块校验。
-- **高覆盖率真实词典（v1.9.4）**：内置 **1,384 条前端精确词条 + 118 条动态正则规则 + 63 条原生菜单/系统弹窗/系统通知词条**，全面覆盖：
+- **高覆盖率真实词典（v1.9.6）**：内置 **1,405 条前端精确词条 + 124 条动态正则规则 + 63 条原生菜单/系统弹窗/系统通知词条**，全面覆盖：
   - 欢迎页、左侧栏、对话画布、输入框、命令面板、斜杠命令、批准授权弹窗、文件/项目选择器
   - 设置全页面（常规 / 应用程序 / 外观与主题 / 快捷键 / 通知 / 模型与配额 / 环境密钥 / 浏览器 / 账号 / 权限 / 反馈表单 / 内置技能说明）
   - 右侧辅助面板（审阅 / 打开文件 / 终端 / 内置浏览器工具栏与下载列表 / 侧边提问 / 自定义分区）
@@ -27,7 +27,8 @@ antigravity-zh-patch/
 │   ├── asar.js                 # 零依赖纯 Node.js ASAR 解析、重打包与 SHA-256 校验模块
 │   └── runtime-template.js     # 沙盒安全的 DOM 本地化运行时与 Electron 主进程拦截模板
 ├── rules/
-│   └── zh-cn.md                # 可选全局规则模板（让 AI 的动态执行进度也默认输出中文）
+│   ├── zh-cn.md                # 可选全局规则模板（让 AI 执行进度与对话标题也默认使用中文）
+│   └── set-zh-title.js         # 可选对话中文自动命名脚本（通过本地官方接口写入中文标题）
 ├── patch.js                    # 跨平台命令行主程序（apply / restore / status）
 ├── 一键汉化.bat                 # Windows 双击一键安装/升级脚本
 ├── 还原英文.bat                 # Windows 双击一键还原脚本
@@ -75,14 +76,18 @@ node patch.js apply --app-dir "C:\Path\To\antigravity"
 node patch.js apply --target-asar "/path/to/app.asar"
 ```
 
-## 可选：让 AI 的动态执行进度也使用中文
+## 可选：让 AI 的动态执行进度与自动对话标题也使用中文
 
-对话中工具执行的动态描述、阶段性思考汇报与子智能体摘要是由 AI 模型实时生成的，非软件静态文案。你可以将仓库中的 `rules/zh-cn.md` 复制到 Antigravity 2.0 全局规则目录：
+对话中工具执行的动态描述、阶段性思考汇报与子智能体摘要是由 AI 模型实时生成的，左侧边栏的新对话标题也由服务端内置英文提示词自动生成。你可以将仓库中的全局规则与中文命名脚本复制到 Antigravity 2.0 全局配置目录：
 
-- **Windows**：`%USERPROFILE%\.gemini\config\rules\zh-cn.md`
-- **macOS**：`~/.gemini/config/rules/zh-cn.md`
+- **Windows**：
+  - `rules/zh-cn.md` → `%USERPROFILE%\.gemini\config\rules\zh-cn.md`
+  - `rules/set-zh-title.js` → `%USERPROFILE%\.gemini\config\scripts\set-zh-title.js`
+- **macOS**：
+  - `rules/zh-cn.md` → `~/.gemini/config/rules/zh-cn.md`
+  - `rules/set-zh-title.js` → `~/.gemini/config/scripts/set-zh-title.js`
 
-之后所有新建对话中，AI 的回复、中间过渡反馈、实时进度提示和步骤清单标题都会默认使用简体中文。
+配置后，所有新建对话中 AI 的回复、中间过渡反馈、实时进度提示和步骤清单标题都会默认使用简体中文，并在首轮对话自动为当前会话生成简洁中文标题（若对话已被你手动重命名，脚本会自动跳过不覆盖）。
 
 ## 自定义与补充词条
 
