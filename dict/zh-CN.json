@@ -1,9 +1,10 @@
 {
   "_meta": {
     "name": "Antigravity 2.0 简体中文语言包",
-    "version": "1.9.6",
+    "version": "1.9.7",
     "targetAppVersion": "44.9.1+",
-    "description": "可自由编辑此文件补充或修改中文翻译，修改后重新运行 node patch.js apply 即可生效。"
+    "description": "可自由编辑此文件补充或修改中文翻译，修改后重新运行 node patch.js apply 即可生效。",
+    "target": "Antigravity Desktop 2.x (tested on v2.42.0 / Electron 44.9.1)"
   },
   "exact": {
     "New Conversation": "新建对话",
@@ -1410,7 +1411,9 @@
     "In progress": "进行中",
     "For your hardest, long-horizon tasks": "适用于最复杂、长程的深度任务",
     "For speed and efficiency in execution tasks": "适用于追求速度与效率的执行类任务",
-    "Offloads routine steps to a faster executor. Same quality, fewer tokens used.": "将常规步骤分流给更快的执行模型。同等质量，更少 Token 消耗。"
+    "Offloads routine steps to a faster executor. Same quality, fewer tokens used.": "将常规步骤分流给更快的执行模型。同等质量，更少 Token 消耗。",
+    "Introducing Gemini Helium": "全新推出 Gemini Helium",
+    "The next evolution of Gemini models for efficient, fast tasks.": "新一代 Gemini 模型，专为高效、快速的任务打造。"
   },
   "patterns": [
     {
@@ -1908,6 +1911,10 @@
     {
       "regex": "^Thinking for (.+)$",
       "replace": "正在思考 $1"
+    },
+    {
+      "regex": "^Introducing (Gemini|Claude|Orchestrator)\\s+(.+)$",
+      "replace": "全新推出 $1 $2"
     }
   ]
 }
