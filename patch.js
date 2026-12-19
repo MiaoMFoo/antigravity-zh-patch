@@ -93,30 +93,51 @@ function detectAppDir(customDir) {
     }
   }
   throw new Error(
-    '未能自动检测到 Antigravity 2.0 安装目录。请使用 --app-dir "<安装路径>" 指定目录（macOS 例如 --app-dir "/Applications/Antigravity.app"）。'
+    '未能自动检测到 Antigravity 安装目录。请使用 --app-dir "<安装路径>" 指定目录（macOS 例如 --app-dir "/Applications/Antigravity.app"）。'
   );
 }
 
 function detectAppVersion(appDir, asarPath) {
+  let appVer = null;
+  try {
+    if (asarPath && fs.existsSync(asarPath)) {
+      const asar = readAsar(asarPath);
+      const pkgText = asar.readFileText('package.json');
+      if (pkgText) {
+        const pkg = JSON.parse(pkgText);
+        if (pkg && pkg.version) appVer = String(pkg.version).trim();
+      }
+    }
+  } catch (_) {}
+
+  // On macOS, fallback to CFBundleShortVersionString in Contents/Info.plist
+  if (!appVer && asarPath) {
+    const infoPlist = path.join(path.dirname(path.dirname(asarPath)), 'Info.plist');
+    if (fs.existsSync(infoPlist)) {
+      try {
+        const plist = fs.readFileSync(infoPlist, 'utf8');
+        const m = plist.match(/<key>CFBundleShortVersionString<\/key>\s*<string>([^<]+)<\/string>/);
+        if (m) appVer = m[1].trim();
+      } catch (_) {}
+    }
+  }
+
+  let electronVer = null;
   const versionCandidates = [
     path.join(appDir, 'version'),
     path.join(path.dirname(path.dirname(asarPath)), 'version'),
   ];
   for (const vf of versionCandidates) {
     if (fs.existsSync(vf)) {
-      return fs.readFileSync(vf, 'utf8').trim();
+      electronVer = fs.readFileSync(vf, 'utf8').trim();
+      break;
     }
   }
-  // On macOS, try reading CFBundleShortVersionString from Contents/Info.plist
-  const infoPlist = path.join(path.dirname(path.dirname(asarPath)), 'Info.plist');
-  if (fs.existsSync(infoPlist)) {
-    try {
-      const plist = fs.readFileSync(infoPlist, 'utf8');
-      const m = plist.match(/<key>CFBundleShortVersionString<\/key>\s*<string>([^<]+)<\/string>/);
-      if (m) return m[1].trim();
-    } catch (_) {}
+
+  if (appVer && electronVer && appVer !== electronVer) {
+    return `${appVer} (Electron ${electronVer})`;
   }
-  return '未知';
+  return appVer || electronVer || '未知';
 }
 
 function resolveTargets(opts) {
@@ -182,7 +203,7 @@ function cmdStatus(opts) {
   const ipc = archive.readFileText('dist/ipcHandlers.js');
   const { dict, electronDict } = loadDicts();
 
-  console.log('=== Antigravity 2.0 中文补丁状态 ===');
+  console.log('=== Antigravity 中文补丁状态 ===');
   if (target.appDir) console.log(`安装目录: ${target.appDir}`);
   console.log(`目标文件: ${target.asarPath}`);
   console.log(`应用版本: ${target.version}`);
@@ -246,7 +267,7 @@ function cmdApply(opts) {
       'dist/ipcHandlers.js': patchedIpc,
     });
     fs.renameSync(tmpPath, target.asarPath);
-    console.log('[成功] Antigravity 2.0 简体中文补丁已应用！');
+    console.log('[成功] Antigravity 简体中文补丁已应用！');
     console.log(`  应用版本: ${target.version}`);
     console.log(`  已更新文件: ${result.patchedFiles.join(', ')}`);
     console.log(`  词典词条: ${Object.keys(dict.exact || {}).length} 条精确映射 + ${(dict.patterns || []).length} 条动态规则`);
@@ -307,7 +328,7 @@ function cmdRestore(opts) {
 
 function printHelp() {
   console.log(`
-Antigravity 2.0 桌面端简体中文界面补丁工具
+Antigravity 桌面端简体中文界面补丁工具
 
 用法:
   node patch.js apply    [--app-dir <目录>] [--force]   安装/更新中文界面补丁
@@ -320,7 +341,7 @@ Antigravity 2.0 桌面端简体中文界面补丁工具
   --force                跳过进程运行检查
 
 快捷键:
-  安装完成后，在 Antigravity 2.0 窗口内按 Ctrl + Alt + L 可实时切换中/英文界面。
+  安装完成后，在 Antigravity 窗口内按 Ctrl + Alt + L 可实时切换中/英文界面。
 `);
 }
 
